@@ -6,25 +6,43 @@ import {createBrowserRouter, Router, RouterProvider} from 'react-router-dom'
 import Login from './components/pages/Login.jsx'
 import Layout from './components/reusable/Layout.jsx'
 import Registration from './components/pages/Registration.jsx'
+import OwnerLayout from './components/owner/common/OwnerLayout.jsx'
+import OwnerHomePage from './components/owner/OwnerHomePage.jsx'
+import Dashboard from './components/owner/pages/OwnerDashboard.jsx'
 
 let router = createBrowserRouter([
   {
     path:'/',
-    Component:Layout,
+    element:<Layout />,
     children:[
       {
-        path:"/",
-        Component:App
+        index:true,
+        element:<App />
       },
       {
     path:"/login",
-    Component:Login
+    element:<Login />
   },{
     path:"/signup",
-    Component:Registration
+    element:<Registration />
   }
     ]
   },
+  {
+    path:'/owner',
+    element:<OwnerLayout />,
+    children:[
+      {
+        index:true,
+        element:<OwnerHomePage />
+      },
+      {
+        path:"dashboard",
+        element:<OwnerDashboard />
+      }
+    ]
+    
+  }
   
 ])
 
